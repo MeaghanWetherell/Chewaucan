@@ -35,6 +35,9 @@ namespace QuestSystem
         //but nothing else will need to be touched here
         private QuestNode[] _pins = new QuestNode[3];
         
+
+
+
         //if the passed node is new, create it and return it,
         //otherwise return a reference to the existing quest
         public QuestNode CreateQuestNode(QuestObj obj)
@@ -144,8 +147,10 @@ namespace QuestSystem
             questManager = this;
             DontDestroyOnLoad(transform.gameObject);
             
+            
             SaveHandler.saveHandler.subToLoad(LoadFromFile);
             SaveHandler.saveHandler.subToSave(SerializeToJson);
+
         }
 
         public List<QuestNode> GETQuests()
@@ -253,13 +258,13 @@ namespace QuestSystem
         {
             foreach(QuestNode quest in _quests)
             {
-                if (quest.name.Equals(toRegister.name))
+                if (quest.questNameEN.Equals(toRegister.questNameEN))
                 {
                     return false;
                 }
                 if (quest.id.Equals(toRegister.id))
                 {
-                    Debug.LogError("Quests "+quest.name+" and "+toRegister.name+" have same ID!");
+                    Debug.LogError("Quests "+quest.questNameEN+" and "+toRegister.questNameEN+" have same ID!");
                 }
             }
             _quests.Add(toRegister);

@@ -38,12 +38,19 @@ namespace Match3.DataClasses
         private void Awake()
         {
             LanguageManager.updateLangText += UpdateBoneName;
+            LanguageManager.updateLangText += UpdateBoneDescription;
             UpdateBoneName();
+            UpdateBoneDescription();
         }
 
         public void UpdateBoneName()
         {
-            boneName = LanguageManager.GetLanguageObj().GetBoneName(boneName);
+            boneName = LanguageManager.GetLanguageObj().GetBoneName(animal + " " + boneType);
+        }
+        
+        public void UpdateBoneDescription()
+        {
+            animalDesc = Resources.Load("TextFiles/"+LanguageManager.GetLanguageObj().name+"/Descriptions/"+animal) as TextAsset;
         }
 
         public void Load()

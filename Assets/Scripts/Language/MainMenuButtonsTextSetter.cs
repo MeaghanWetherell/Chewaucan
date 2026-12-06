@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class MainMenuButtonsTextSetter : MonoBehaviour
 {
-    public enum Menu{Main, Options, Graphics, Controls, Audio, Language, Help, Level, Saves, Map, Popup, Match3, Plataeu};
+    public enum Menu{Main, Options, Graphics, Controls, Audio, Language, Help, Level, Saves, Map, Popup, Match3, Plataeu, NarrJournal};
     public Menu menuType;
     public int buttonIndex;
     private TextMeshProUGUI textMesh;
@@ -54,6 +54,9 @@ public class MainMenuButtonsTextSetter : MonoBehaviour
                 break;
             case Menu.Plataeu:
                 text = LanguageManager.GetLanguageObj().plataeuText[buttonIndex];
+                break;
+            case Menu.NarrJournal:
+                text = LanguageManager.GetLanguageObj().narrJournalText[buttonIndex];
                 break;
         }
         textMesh.text = text;

@@ -22,7 +22,10 @@ namespace QuestSystem
         //completion narration
         [NonSerialized]public Narration.Narration completionNarration;
         
-        //name of the quest, used as an identifier, should ensure unique names
+        //name of the quest in english, used as an identifier, should ensure unique names
+        [NonSerialized]public string questNameEN;
+        
+        //name of the quest is it should appear in game
         [NonSerialized]public string name;
 
         //unique id of the quest
@@ -76,6 +79,27 @@ namespace QuestSystem
         public static GameObject qUpdatePopUp;
 
         public bool isMainQuest = false;
+
+        [NonSerialized]private QuestObj questData;
+
+        private void Awake()
+        {
+            LanguageManager.updateLangText += UpdateLanguage;
+            UpdateLanguage();
+        }
+        public void UpdateLanguage()
+        {
+            name = questData.questName;
+            ReadDescriptionFile(questData.descriptionFile);
+            ReadUpdatesFile(questData.questUpdatesFile);
+            if(questData.completeFile != null)
+                compText = questData.completeFile.ToString();
+            else
+            {
+                compText = "";
+            }
+        }
+
 
         //adds the passed count to the count for the objective at index
         //returns true if the quest is complete, false otherwise
@@ -217,6 +241,7 @@ namespace QuestSystem
         //even when you instantiate one
         public QuestNode(QuestObj data)
         {
+            questData = data;
             if (!QuestManager.questManager.RegisterNode(this))
             {
                 return;
@@ -234,6 +259,7 @@ namespace QuestSystem
         private void InitDVs(QuestObj data)
         {
             name = data.questName;
+            questNameEN = data.questNameEN;
             id = data.uniqueID.ToLower();
             type = data.type;
             objectives = data.objectives;
@@ -289,6 +315,7 @@ namespace QuestSystem
         {
             OnComplete = new UnityEvent<string>();
             QuestObj data = Resources.Load<QuestObj>("QObjects/"+QObjName);
+            questData = data;
             InitDVs(data);
             QuestManager.questManager.RegisterNode(this);
         }

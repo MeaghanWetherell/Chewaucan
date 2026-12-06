@@ -217,9 +217,12 @@ namespace Language
         public static string no;
         public string[] savesMenuText = {deleteSave, submit, cancel, yes, no};
 
+        [Header("Narration Journal")]
+        public static string narrationJournal;
+        public string[] narrJournalText = {narrationJournal};
 
-        [Header("Map Text")] public string modernMap;
-
+        [Header("Map Text")]
+        public string modernMap;
         public string pleistoceneMap;
 
         //Press Escape or #openmap to close
@@ -237,8 +240,9 @@ namespace Language
         public static string confirmEnd; //Are you sure you are ready to end the case and finish the game?
         public static string decline;
         public static string confirm;
+        public static string okay;
         
-        public string[] popUpText = {endGameQ, confirmEnd, decline, confirm};
+        public string[] popUpText = {endGameQ, confirmEnd, decline, confirm, okay};
 
         [Header("Misc")]
         public string interactMsg; //Press #key to interact
@@ -300,6 +304,19 @@ namespace Language
             mastodonFemur, pikaFemur, pikaHum, pikaSkull, salmonidVert, slothFemur, chubVert
         };
 
+        [Header("Quests")]
+        public static string bigSkullQ; //Big Skulls Endless
+        public static string bonePileQ; //Bone Pile Quest
+        public static string mainQ; //Main Quest
+        public static string matchDemoQ; //Match 3 Demo Quest
+        public static string sifterQ1; //Sifter Quest 1
+        public static string sifterQ2; //Sifter Quest 2
+        public static string sifterQ3; //Sifter Quest 3
+        public static string natureLogQ; //Nature Log
+        public static string platQ; //Plateau Quest
+        public static string sceinceLogQ; //Science Log
+        public static string smallSkullQ; //Small Skulls Endless
+        public string[] questNamesArr = {bigSkullQ, bonePileQ, mainQ, matchDemoQ, sifterQ1, sifterQ2, sifterQ3, natureLogQ, platQ, sceinceLogQ, smallSkullQ};
 
         public TextAsset GetSubtitles(string narrName)
         {
@@ -363,6 +380,20 @@ namespace Language
             for (int i = 0; i < boneNamesArr.Length; i++)
             {
                 if (bone == LanguageManager.GetEnglishObj().boneNamesArr[i])
+                {
+                    return boneNamesArr[i];
+                }
+            }
+
+            return null;
+
+        }
+        
+        public string GetQuestName(string quest)
+        {
+            for (int i = 0; i < questNamesArr.Length; i++)
+            {
+                if (quest == LanguageManager.GetEnglishObj().boneNamesArr[i])
                 {
                     return boneNamesArr[i];
                 }

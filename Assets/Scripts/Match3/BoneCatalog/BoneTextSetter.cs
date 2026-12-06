@@ -24,7 +24,7 @@ namespace Match3
             {
                 if (lorem == null)
                 {
-                    TextAsset text = Resources.Load("meshes/descriptions/LoremIpsum") as TextAsset;
+                    TextAsset text = Resources.Load("TextFiles/EN/Descriptions/LoremIpsum") as TextAsset;
                     lorem = text.ToString();
                 }
                 mainText.text = lorem;

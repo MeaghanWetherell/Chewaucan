@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -10,6 +11,10 @@ namespace QuestSystem
     {
         [Tooltip("Quest name as it should appear in the quest log")]
         public string questName;
+
+        [Tooltip("Quest name in English")]
+        [NonSerialized]
+        public string questNameEN;
 
         [Tooltip("It doesn't matter what this is, as long it's not the same for any two quests. Case ignored.")] 
         public string uniqueID;
@@ -52,5 +57,33 @@ namespace QuestSystem
 
         [Tooltip("OPTIONAL - set false to turn off quest completion popup")]
         public bool ShowCompletion = true;
+        
+        private void Awake()
+        {
+            questNameEN = questName;
+            LanguageManager.updateLangText += UpdateLanguage;
+            UpdateLanguage();
+        }
+
+        public void UpdateLanguage()
+        {
+            questName = LanguageManager.GetLanguageObj().GetQuestName(questNameEN);
+
+            if (uniqueID == "bigendless" || uniqueID == "smallendless")
+            {
+                descriptionFile = Resources.Load("TextFiles/"+LanguageManager.GetLanguageObj().name+"/Quest/" + "Endless Desc") as TextAsset;
+                initFile = Resources.Load("TextFiles/"+LanguageManager.GetLanguageObj().name+"/Quest/" + "Endless Init") as TextAsset;
+            }
+            else
+            {
+                descriptionFile = Resources.Load("TextFiles/"+LanguageManager.GetLanguageObj().name+"/Quest/" + questNameEN + " Desc") as TextAsset;
+                initFile = Resources.Load("TextFiles/"+LanguageManager.GetLanguageObj().name+"/Quest/" + questNameEN + " Init") as TextAsset;
+            }
+            questUpdatesFile = Resources.Load("TextFiles/"+LanguageManager.GetLanguageObj().name+"/Quest/" + questNameEN + " Update") as TextAsset;
+            completeFile = Resources.Load("TextFiles/"+LanguageManager.GetLanguageObj().name+"/Quest/" + questNameEN + " Comp") as TextAsset;
+        }
+        
     }
+    
+    
 }
