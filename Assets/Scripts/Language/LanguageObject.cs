@@ -159,13 +159,25 @@ namespace Language
         public string currently;
         public string panCamera; //pan the secondary camera
 
-        [Header("Plateau Minigame")] public string platLose; //You didn't get the right date in time!
-
         [Header("Plateau Minigame")]
+        public string platLose; //You didn't get the right date in time!
+        public string badDateCarbonate; //Bad date! This rock is carbonate!
+        public string badDateLevel; //Bad date! This tufa is from the wrong level!
+        public string yearsAgo; //Years Ago!
+        public string rattlesnake; //You were bitten by a rattlesnake! Watch out!
+        public string tumbleweed; //You got hit by a tumbleweed! Watch out!
+        public string winMessage; //You got the right date!
+        
+        public static string ageConfidence; //Age Confidence:
+        public static string timeRemainingP; //Time Remaining:
+        public static string letsPlay; //Let's Play!
+        public static string plateauDatingGame; //Plateau Dating Game
+        public string[] plataeuText = {ageConfidence, timeRemainingP, letsPlay, plateauDatingGame};
+        
+
+        [Header("Popups")]
         public string deerFliesTitle; //Deer Flies!
         public string deerFliesMsg; //You've been swarmed by deer flies!
-        
-        [Header("Popups")]
         public string backToPresent; //Back to the Present!
         public string returnToPresentMsg; //Press #key to open your astrolabe and return to the present!
         public string returnToPresentMsg2; //Open your astrolabe and return to the present!

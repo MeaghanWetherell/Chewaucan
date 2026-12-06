@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 
 public class PoplateHelpMenus : MonoBehaviour
 {
-    public enum HelpMenu{FastTravelHelp, FliesHelp, GoalMenuHelp, AstrolabeHelp, Match3Help};
+    public enum HelpMenu{FastTravelHelp, FliesHelp, GoalMenuHelp, AstrolabeHelp, Match3Help, DatingHelpLeft, DatingHelpRight};
     public HelpMenu helpMenuType;
     private string textAssetPath;
     public TextMeshProUGUI topText;
@@ -18,8 +18,7 @@ public class PoplateHelpMenus : MonoBehaviour
 
     private void OnEnable()
     {
-        textAssetPath =
-                            "Assets/Scripts/Language/Resources/TextFiles/"+LanguageManager.GetLanguageObj().name+"/"+helpMenuType+".txt";
+        textAssetPath = "Assets/Scripts/Language/Resources/TextFiles/"+LanguageManager.GetLanguageObj().name+"/"+helpMenuType+".txt";
 
         if (topText != null)
         {

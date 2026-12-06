@@ -68,7 +68,7 @@ public class SnakeSlow : MonoBehaviour
             playerLM = Player.player.GetComponent<LandMovement>();
         playerLM.ChangeMoveSpeedMultForTime(moveSpeedMult, multDuration);
         //display result to the hud, play sound, unlock achievement
-        HUDManager.hudManager.DisplayMessageToHUDForTime("You were bitten by a rattlesnake! Watch out!", 3);
+        HUDManager.hudManager.DisplayMessageToHUDForTime(LanguageManager.GetLanguageObj().rattlesnake, 3);
         HUDManager.hudManager.CreateFadingOverlay(screenOverlay, multDuration);
         Player.playerA.PlayAHHH();
         SteamAPIManager.UnlockAch("SnakeBiteAchievement");

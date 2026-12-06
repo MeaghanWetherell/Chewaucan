@@ -116,8 +116,9 @@ public class DateRock : MonoBehaviour
             if (myPoints < 0)
             {
                 rect.sizeDelta = new Vector2(400, 160);
-                dateTextA += "! Bad date! This rock is carbonate!";
-                
+                dateTextA +=
+                    "! " + LanguageManager.GetLanguageObj().badDateCarbonate;  //Bad date! This rock is carbonate!
+
             }
 
             //turned this off on 7-10 because it wasn't working correctly
@@ -128,11 +129,12 @@ public class DateRock : MonoBehaviour
             {
                 myPoints /= -2; //take the 10 points of the good date, make it negative and halve it.
                 rect.sizeDelta = new Vector2(400, 160);
-                dateTextA += "! Bad date! This tufa is from the wrong level!";
+                dateTextA +=
+                    "! " + LanguageManager.GetLanguageObj().badDateLevel;  //Bad date! This tufa is from the wrong level!
             }
             else
             {
-                dateTextA += " Years Ago!";
+                dateTextA += " " + LanguageManager.GetLanguageObj().yearsAgo; //Years Ago!
             }
             dateTextA += "</color>";
             text.GetComponent<TextMeshProUGUI>().text = dateTextA;

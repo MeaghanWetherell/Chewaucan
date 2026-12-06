@@ -25,6 +25,6 @@ public class SnakeKill : MonoBehaviour
         anim.SetBool("Strike", true);
         bite.Play();
         yield return new WaitForSeconds(0.2f);
-        manager.Reset("You were bitten by a rattlesnake! Watch out!");
+        manager.Reset(LanguageManager.GetLanguageObj().rattlesnake); //"You were bitten by a rattlesnake! Watch out!"
     }
 }

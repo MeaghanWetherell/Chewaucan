@@ -380,8 +380,8 @@ public class CourseManager : MonoBehaviour
     public void Reset(string loseMessage)
     {
         if (Math.Abs(curPoints - datingPointsToWin) < 0.01f)
-        {
-           // LoadGUIManager.loadGUIManager.InstantiatePopUp("You Win!", "You got the right date!");
+        { 
+            LoadGUIManager.loadGUIManager.InstantiatePopUp(LanguageManager.GetLanguageObj().win, LanguageManager.GetLanguageObj().winMessage); //"You Win!" //"You got the right date!"
         }
         else
         {

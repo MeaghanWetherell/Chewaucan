@@ -87,7 +87,7 @@ public class Tumbleweed : MonoBehaviour
         if (other.GetComponent<Player>() != null)
         {
             other.gameObject.GetComponent<LandMovement>().ChangeMoveSpeedMultForTime(moveSpeedMult, multDuration);
-            HUDManager.hudManager.DisplayMessageToHUDForTime("You got hit by a tumbleweed! Watch out!", 3);
+            HUDManager.hudManager.DisplayMessageToHUDForTime(LanguageManager.GetLanguageObj().tumbleweed, 3); //"You got hit by a tumbleweed! Watch out!"
             HUDManager.hudManager.CreateFadingOverlay(overlay, multDuration);
             Player.playerA.PlayAHHH();
             Instantiate(tumbleweedSoundObj).transform.position = transform.position;
