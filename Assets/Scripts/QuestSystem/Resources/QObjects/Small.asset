@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: Small
   m_EditorClassIdentifier: 
   questName: Small Skulls Endless
+  questNameEN: Small Skulls Endless
   uniqueID: smallendless
   type: 3
   descriptionFile: {fileID: 4900000, guid: 5348d428a6c2bfe45b1704d06a796017, type: 3}
-  initFile: {fileID: 0}
+  questUpdatesFile: {fileID: 0}
+  initFile: {fileID: 4900000, guid: c129676034ad9ba479c5bff0de2d55c7, type: 3}
   completeFile: {fileID: 4900000, guid: 1362ee9eb7031da4e9f0e914a406588c, type: 3}
   objectives:
   - Small White Skull
@@ -27,3 +29,8 @@ MonoBehaviour:
   - 5
   - 5
   countsAdded: []
+  receivedNarration: {fileID: 0}
+  completeNarration: {fileID: 0}
+  OnCompleteWPIDs: []
+  OnStartWPIDs: []
+  ShowCompletion: 1

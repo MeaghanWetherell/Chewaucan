@@ -42,6 +42,7 @@ namespace QuestSystem
         //otherwise return a reference to the existing quest
         public QuestNode CreateQuestNode(QuestObj obj)
         {
+            Debug.Log("creating quest node " + obj.questName);
             QuestNode node = GETNode(obj.uniqueID.ToLower());
             if (node != null)
                 return node;
@@ -196,6 +197,7 @@ namespace QuestSystem
                     streamReader.Close();
                     if (GETNode("MainQuest") == null)
                     {
+                        Debug.Log("initializing main quest");
                         QuestObj obj = Resources.Load<QuestObj>("QObjects/MainQuest");
                         QuestNode main = CreateQuestNode(obj);
                         main.isMainQuest = true;
@@ -256,6 +258,8 @@ namespace QuestSystem
         //otherwise you could end up with a reference to a duplicate node that is registered with the manager
         public bool RegisterNode(QuestNode toRegister)
         {
+            Debug.Log(toRegister);
+            Debug.Log("registering node: " + toRegister.questNameEN);
             foreach(QuestNode quest in _quests)
             {
                 if (quest.questNameEN.Equals(toRegister.questNameEN))

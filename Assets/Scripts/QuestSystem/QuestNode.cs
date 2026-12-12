@@ -84,19 +84,23 @@ namespace QuestSystem
 
         private void Awake()
         {
+            Debug.Log("adding quest node");
             LanguageManager.updateLangText += UpdateLanguage;
-            UpdateLanguage();
         }
         public void UpdateLanguage()
         {
-            name = questData.questName;
-            ReadDescriptionFile(questData.descriptionFile);
-            ReadUpdatesFile(questData.questUpdatesFile);
-            if(questData.completeFile != null)
-                compText = questData.completeFile.ToString();
-            else
+            Debug.Log("update language on q node: " + questData.questName);
+            if (questData != null)
             {
-                compText = "";
+                name = questData.questName;
+                ReadDescriptionFile(questData.descriptionFile);
+                ReadUpdatesFile(questData.questUpdatesFile);
+                if(questData.completeFile != null)
+                    compText = questData.completeFile.ToString();
+                else
+                {
+                    compText = "";
+                }
             }
         }
 
@@ -242,16 +246,18 @@ namespace QuestSystem
         public QuestNode(QuestObj data)
         {
             questData = data;
-            if (!QuestManager.questManager.RegisterNode(this))
-            {
-                return;
-            }
             QObjName = data.name;
+            name = data.questName;
+            questNameEN = data.questNameEN;
             updateUnlocks = new List<bool>();
             InitDVs(data);
             foreach (string wp in data.OnStartWPIDs)
             {
                 WPUnlockSerializer.wpUnlockSerializer.Unlock(wp);
+            }
+            if (!QuestManager.questManager.RegisterNode(this))
+            {
+                return;
             }
         }
 
@@ -313,6 +319,7 @@ namespace QuestSystem
 
         public void callOnceInitialized()
         {
+            Debug.Log("call once initialized");
             OnComplete = new UnityEvent<string>();
             QuestObj data = Resources.Load<QuestObj>("QObjects/"+QObjName);
             questData = data;

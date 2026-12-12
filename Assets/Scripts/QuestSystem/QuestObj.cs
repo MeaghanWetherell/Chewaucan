@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -13,7 +14,6 @@ namespace QuestSystem
         public string questName;
 
         [Tooltip("Quest name in English")]
-        [NonSerialized]
         public string questNameEN;
 
         [Tooltip("It doesn't matter what this is, as long it's not the same for any two quests. Case ignored.")] 
@@ -60,6 +60,7 @@ namespace QuestSystem
         
         private void Awake()
         {
+            Debug.Log("setting q name en to " + questNameEN);
             questNameEN = questName;
             LanguageManager.updateLangText += UpdateLanguage;
             UpdateLanguage();
@@ -67,7 +68,9 @@ namespace QuestSystem
 
         public void UpdateLanguage()
         {
+            Debug.Log("q name englishj: " + questNameEN);
             questName = LanguageManager.GetLanguageObj().GetQuestName(questNameEN);
+            Debug.Log("update language on q obj: " + questName);
 
             if (uniqueID == "bigendless" || uniqueID == "smallendless")
             {

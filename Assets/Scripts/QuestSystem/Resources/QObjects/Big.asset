@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Big
   m_EditorClassIdentifier: 
   questName: Big Skulls Endless
+  questNameEN: Big Skulls Endless
   uniqueID: bigendless
   type: 3
   descriptionFile: {fileID: 4900000, guid: 5348d428a6c2bfe45b1704d06a796017, type: 3}
+  questUpdatesFile: {fileID: 0}
   initFile: {fileID: 4900000, guid: c129676034ad9ba479c5bff0de2d55c7, type: 3}
   completeFile: {fileID: 4900000, guid: db2185cd857c8e34dadfcd1a07830f75, type: 3}
   objectives:
@@ -27,3 +29,8 @@ MonoBehaviour:
   - 5
   - 5
   countsAdded: []
+  receivedNarration: {fileID: 0}
+  completeNarration: {fileID: 0}
+  OnCompleteWPIDs: []
+  OnStartWPIDs: []
+  ShowCompletion: 1
