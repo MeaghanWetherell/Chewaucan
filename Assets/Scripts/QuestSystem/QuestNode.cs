@@ -84,12 +84,15 @@ namespace QuestSystem
 
         private void Awake()
         {
-            Debug.Log("adding quest node");
-            LanguageManager.updateLangText += UpdateLanguage;
+            Debug.Log("adding quest node update language");
+            LanguageManager.updateQuestNode += UpdateLanguage;
         }
         public void UpdateLanguage()
         {
-            Debug.Log("update language on q node: " + questData.questName);
+            Debug.Log("update language on quest node");
+            questData = Resources.Load<QuestObj>("QObjects/"+QObjName);
+            questData.UpdateLanguage();
+            
             if (questData != null)
             {
                 name = questData.questName;
@@ -245,6 +248,7 @@ namespace QuestSystem
         //even when you instantiate one
         public QuestNode(QuestObj data)
         {
+            LanguageManager.updateQuestNode += UpdateLanguage;
             questData = data;
             QObjName = data.name;
             name = data.questName;
@@ -319,9 +323,11 @@ namespace QuestSystem
 
         public void callOnceInitialized()
         {
-            Debug.Log("call once initialized");
+            Debug.Log("call once initialized, subscribing to updatequestnode");
+            LanguageManager.updateQuestNode += UpdateLanguage;
             OnComplete = new UnityEvent<string>();
             QuestObj data = Resources.Load<QuestObj>("QObjects/"+QObjName);
+            data.UpdateLanguage();
             questData = data;
             InitDVs(data);
             QuestManager.questManager.RegisterNode(this);
@@ -435,7 +441,7 @@ namespace QuestSystem
         //use of string compare is a possible issue if game is made multi-language.
         public int CompareTo(QuestNode other)
         {
-            if (name.Equals(other.name))
+            if (questNameEN.Equals(other.questNameEN))
             {
                 return 0;
             }
@@ -459,7 +465,7 @@ namespace QuestSystem
             {
                 return 1;
             }
-            return String.Compare(name, other.name);
+            return String.Compare(questNameEN, other.questNameEN);
         }
         
     }

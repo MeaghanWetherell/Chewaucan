@@ -21,6 +21,9 @@ public class LanguageManager : MonoBehaviour
     //private static event Action UpdateLangText;
     public delegate void UpdateLangText();
     public static UpdateLangText updateLangText;
+    
+    public delegate void UpdateQuestNode();
+    public static UpdateQuestNode updateQuestNode;
 
     public static void InstantiateObj()
     {
@@ -36,6 +39,8 @@ public class LanguageManager : MonoBehaviour
         }
         Debug.Log("instantiate langobj = " + langObj);
         updateLangText?.Invoke();
+        Debug.Log("invoking update quest node: " + updateQuestNode);
+        updateQuestNode?.Invoke();
 
     }
     

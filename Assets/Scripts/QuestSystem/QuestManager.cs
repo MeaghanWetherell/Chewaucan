@@ -258,7 +258,6 @@ namespace QuestSystem
         //otherwise you could end up with a reference to a duplicate node that is registered with the manager
         public bool RegisterNode(QuestNode toRegister)
         {
-            Debug.Log(toRegister);
             Debug.Log("registering node: " + toRegister.questNameEN);
             foreach(QuestNode quest in _quests)
             {

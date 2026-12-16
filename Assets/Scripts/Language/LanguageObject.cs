@@ -241,8 +241,9 @@ namespace Language
         public static string decline;
         public static string confirm;
         public static string okay;
+        public static string endCase; //End the case and go to the party!
         
-        public string[] popUpText = {endGameQ, confirmEnd, decline, confirm, okay};
+        public string[] popUpText = {endGameQ, confirmEnd, decline, confirm, okay, endCase};
 
         [Header("Misc")]
         public string interactMsg; //Press #key to interact
@@ -317,6 +318,9 @@ namespace Language
         public static string sceinceLogQ; //Science Log
         public static string smallSkullQ; //Small Skulls Endless
         public string[] questNamesArr = {bigSkullQ, bonePileQ, mainQ, matchDemoQ, sifterQ1, sifterQ2, sifterQ3, natureLogQ, platQ, sceinceLogQ, smallSkullQ};
+
+        public static string pin; //Pin: 
+        public string[] questMenuText = { pin };
 
         public TextAsset GetSubtitles(string narrName)
         {
