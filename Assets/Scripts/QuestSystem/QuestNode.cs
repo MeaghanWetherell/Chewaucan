@@ -39,9 +39,13 @@ namespace QuestSystem
         
         //title for each update
         [NonSerialized]public List<string> qUpdateTitles;
+        //title for each update translated
+        [NonSerialized]public List<string> qUpdateTitlesTR;
         
         //quest updates
         [NonSerialized]public List<string> qUpdates;
+        //quest updates translated
+        [NonSerialized]public List<string> qUpdatesTR;
 
         //the unlock status of each of this quest's updates, mapped by index
         public List<bool> updateUnlocks;
@@ -97,7 +101,7 @@ namespace QuestSystem
             {
                 name = questData.questName;
                 ReadDescriptionFile(questData.descriptionFile);
-                ReadUpdatesFile(questData.questUpdatesFile);
+                (qUpdatesTR, qUpdateTitlesTR) = ReadUpdatesFile(questData.questUpdatesFile);
                 if(questData.completeFile != null)
                     compText = questData.completeFile.ToString();
                 else
@@ -164,7 +168,7 @@ namespace QuestSystem
         {
             if (qUpdatePopUp == null)
                 qUpdatePopUp = Resources.Load<GameObject>("QuestUpdatePopUp");
-            LoadGUIManager.loadGUIManager.InstantiatePopUp(qUpdatePopUp, qUpdateTitles[index], qUpdates[index], null, true);
+            LoadGUIManager.loadGUIManager.InstantiatePopUp(qUpdatePopUp, qUpdateTitlesTR[index], qUpdatesTR[index], null, true);
         }
         
         //Unlocks the update with the passed title
@@ -254,6 +258,7 @@ namespace QuestSystem
             name = data.questName;
             questNameEN = data.questNameEN;
             updateUnlocks = new List<bool>();
+            Debug.Log("data" + data);
             InitDVs(data);
             foreach (string wp in data.OnStartWPIDs)
             {
@@ -274,11 +279,19 @@ namespace QuestSystem
             type = data.type;
             objectives = data.objectives;
             ReadDescriptionFile(data.descriptionFile);
-            ReadUpdatesFile(data.questUpdatesFile);
-            while (updateUnlocks.Count < qUpdateTitles.Count)
+            TextAsset descriptionFile = Resources.Load("TextFiles/EN/Quest/" + questNameEN + " Update") as TextAsset;
+            (qUpdates, qUpdateTitles) = ReadUpdatesFile(descriptionFile);
+            (qUpdatesTR, qUpdateTitlesTR) = ReadUpdatesFile(data.questUpdatesFile);
+
+            Debug.Log("update titles:" + qUpdateTitles[0]);
+            if (qUpdateTitles != null)
             {
-                updateUnlocks.Add(false);
+                while (updateUnlocks.Count < qUpdateTitles.Count)
+                {
+                    updateUnlocks.Add(false);
+                }
             }
+
             if(data.completeFile != null)
                 compText = data.completeFile.ToString();
             else
@@ -361,11 +374,11 @@ namespace QuestSystem
         }
         
         //reads in quest updates
-        private void ReadUpdatesFile(TextAsset file)
+        private (List<string>, List<string>) ReadUpdatesFile(TextAsset file)
         {
-            qUpdates = new List<string>();
-            qUpdateTitles = new List<string>();
-            if (file == null) return;
+            List<string> updates = new List<string>();
+            List<string> updateTitles = new List<string>();
+            if (file == null) return (null, null);
             string[] fileSplit = FileToStringArr(file);
             string updateTitle = "";
             string update = "";
@@ -376,8 +389,8 @@ namespace QuestSystem
                     continue;
                 if (fileSplit[i].Equals("--break--"))
                 {
-                    qUpdates.Add(update);
-                    qUpdateTitles.Add(updateTitle);
+                    updates.Add(update);
+                    updateTitles.Add(updateTitle);
                     update = "";
                     updateTitle = "";
                     titling = true;
@@ -400,9 +413,11 @@ namespace QuestSystem
             }
             if (updateTitle != "")
             {
-                qUpdateTitles.Add(updateTitle);
-                qUpdates.Add(update);
+                updateTitles.Add(updateTitle);
+                updates.Add(update);
             }
+
+            return (updates, updateTitles);
         }
 
         //reads in description data from text file
