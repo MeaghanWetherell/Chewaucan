@@ -60,16 +60,17 @@ namespace QuestSystem
         
         private void Awake()
         {
-            //Debug.Log("setting q name en to " + questNameEN);
-            questNameEN = questName;
+            Debug.Log("Quest name: " + questName + ", questNameEn: " + questNameEN);
+            //questNameEN = questName;
             LanguageManager.updateLangText += UpdateLanguage;
             UpdateLanguage();
         }
 
         public void UpdateLanguage()
         {
-            Debug.Log("updating quest obj language");
+            
             questName = LanguageManager.GetLanguageObj().GetQuestName(questNameEN);
+            Debug.Log("updating quest obj language: questName = " + questName);
 
             if (uniqueID == "bigendless" || uniqueID == "smallendless")
             {

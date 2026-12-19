@@ -258,7 +258,6 @@ namespace QuestSystem
             name = data.questName;
             questNameEN = data.questNameEN;
             updateUnlocks = new List<bool>();
-            Debug.Log("data" + data);
             InitDVs(data);
             foreach (string wp in data.OnStartWPIDs)
             {
@@ -278,17 +277,24 @@ namespace QuestSystem
             id = data.uniqueID.ToLower();
             type = data.type;
             objectives = data.objectives;
-            ReadDescriptionFile(data.descriptionFile);
-            TextAsset descriptionFile = Resources.Load("TextFiles/EN/Quest/" + questNameEN + " Update") as TextAsset;
-            (qUpdates, qUpdateTitles) = ReadUpdatesFile(descriptionFile);
-            (qUpdatesTR, qUpdateTitlesTR) = ReadUpdatesFile(data.questUpdatesFile);
 
-            Debug.Log("update titles:" + qUpdateTitles[0]);
-            if (qUpdateTitles != null)
+            if (data.descriptionFile != null)
             {
-                while (updateUnlocks.Count < qUpdateTitles.Count)
+                ReadDescriptionFile(data.descriptionFile);
+            }
+            
+            TextAsset updatesFile = Resources.Load("TextFiles/EN/Quest/" + questNameEN + " Update") as TextAsset;
+            if (updatesFile != null)
+            {
+                (qUpdates, qUpdateTitles) = ReadUpdatesFile(updatesFile);
+                (qUpdatesTR, qUpdateTitlesTR) = ReadUpdatesFile(data.questUpdatesFile);
+                
+                if (qUpdateTitles != null)
                 {
-                    updateUnlocks.Add(false);
+                    while (updateUnlocks.Count < qUpdateTitles.Count)
+                    {
+                        updateUnlocks.Add(false);
+                    }
                 }
             }
 

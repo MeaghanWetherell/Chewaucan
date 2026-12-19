@@ -397,9 +397,10 @@ namespace Language
         {
             for (int i = 0; i < questNamesArr.Length; i++)
             {
-                if (quest == LanguageManager.GetEnglishObj().boneNamesArr[i])
+                if (quest.Equals(LanguageManager.GetEnglishObj().questNamesArr[i]))
                 {
-                    return boneNamesArr[i];
+                    Debug.Log("found name");
+                    return questNamesArr[i];
                 }
             }
 
